@@ -62,18 +62,18 @@ export const LAYOUT = [
   // over the WC box-in and the vanity.
   // Same Geberit Alba on the Sigma frame with the tiled box-in and Sigma30 plate as in the bathroom; the box-in 5 cm
   // narrower on the vanity side (owner) — x / y is the box-in's centre
-  { id: 'wc', type: 'geberit-alba', x: 160.8, y: 32.5, rot: -90 }, // bowl axis at y 35; box-in y 0–65
+  { id: 'wc', type: 'geberit-alba', x: 160.8, y: 32.5, rot: -90, joints: { klapa: 37 } }, // bowl axis at y 35; box-in y 0–65
   // IKEA ÄNGSJÖN / BACKSJÖN 60 with the same Talis E mixer
-  { id: 'umywalka', type: 'angsjon-backsjon-60', x: 175, y: 100.5, rot: -90, elev: 32, joints: { 'szuflada-gorna': 0 } },
+  { id: 'umywalka', type: 'angsjon-backsjon-60', x: 175, y: 106.4, rot: -90, elev: 30, joints: { 'szuflada-gorna': 0, 'szuflada-dolna': 17 } },
   // mirror set flush into the tiles, 140 × 80, just above the box-in
   { id: 'lustro', type: 'lustro', x: 198.9, y: 73, rot: -90, elev: 121, w: 140, h: 80 },
   // Electrolux EW9WN161BCE washer-dryer in the alcove, facing the WC (66 cm deep with the hoses, so it stands proud of
   // the shaft); door hinged on its left, left ajar
-  { id: 'pralka', type: 'electrolux-ew9wn161bce', x: 33, y: 39, rot: 90, joints: { drzwi: 7 } },
-  // IKEA ENHET 60 × 32 × 75 wall cabinet above the washer-dryer, opening to the right, door half open
-  { id: 'szafka', type: 'enhet-60x32x75', x: 15.8, y: 38.2, rot: 90, elev: 106, strona: 'prawa', joints: { drzwi: 56 } },
-  // a second ENHET straight above it (owner), up to ~4 cm below the ceiling
-  { id: 'szafka-2', type: 'enhet-60x32x75', x: 15.8, y: 38.2, rot: 90, elev: 181.2, strona: 'prawa' },
+  { id: 'pralka', type: 'electrolux-ew9wn161bce', x: 33, y: 45.1, rot: 90, joints: { drzwi: 20 } },
+  // IKEA ENHET 60 × 32 × 75 wall cabinet above the washer-dryer, opening to the right, door half open (owner's layout)
+  { id: 'szafka', type: 'enhet-60x32x75', x: 15.8, y: 38.4, rot: 90, elev: 105, strona: 'prawa', joints: { drzwi: 56 } },
+  // a second ENHET straight above it (owner), up to ~4 cm below the ceiling, door ajar
+  { id: 'szafka-2', type: 'enhet-60x32x75', x: 15.8, y: 38.2, rot: 90, elev: 181.2, strona: 'prawa', joints: { drzwi: 41 } },
   // sockets in the installation boxes from the construction photos (moved by the owner): in the alcove behind the
   // washer-dryer, and on the WC wall by the door-wall corner, below the mirror
   { id: 'gniazdo-pralka', type: 'gniazdo', x: 1.1, y: 39.2, rot: 90, elev: 91 },
@@ -81,5 +81,5 @@ export const LAYOUT = [
   // BROGRUND hook with a small GULVIAL towel, on the door wall beside the vanity
   { id: 'hak', type: 'brogrund-hak', x: 183.9, y: 141, rot: -180, elev: 94, recznik: 'gulvial', rozmiar: 'maly' },
   // EBERG ENSO 100 on the shaft, high up (the duct runs inside the shaft)
-  { id: 'wentylator', type: 'eberg-enso-100', x: 44.9, y: 113, rot: 90, elev: 215 },
+  { id: 'wentylator', type: 'eberg-enso-100', x: 44.9, y: 125.2, rot: 90, elev: 217 },
 ];

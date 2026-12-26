@@ -112,7 +112,7 @@ assets/taras/           terrace decking tiles
   axis, 2.5 cm off the box-in's centre.
 - Wash-basin cabinet: IKEA ÄNGSJÖN / BACKSJÖN 60 × 48 × 69 cm, oak effect (s29629444): sizes from the IKEA product
   page; built like the 80 cm model (assembly instructions AA-2381347 / AA-2356738) with a bowl 20 cm narrower. Top of
-  the basin at 101 cm (owner's layout).
+  the basin at 99 cm (owner's layout).
 - Washer-dryer: Electrolux 900 EW9WN161BCE (10 / 6 kg, heat pump): 59.7 × 87 × 63.6 cm, 66 cm deep with protruding
   parts (retailer data) — the model takes the 66 cm, so the back keeps its clearance from the wall. Look from the
   owner's photos (black control band, detergent drawer, chrome knob, round door with tinted glass hinged on the left);
