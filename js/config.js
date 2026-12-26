@@ -32,8 +32,8 @@ export const ROOM = {
     { id: 'drzwi', type: 'door', wall: 2, offset: 69, width: 87, height: 207, hinge: 'start', swing: 'out', undercut: 1.5 },
   ],
 
-  // Electrical boxes read from construction photos (approximate; h from the bare slab).
-  // kind 'puszka' = installation box whose purpose is not known yet (drawn as a bare box).
+  // Electrical fixtures fixed in the room (wall boxes would be read from construction photos, h from the bare slab;
+  // kind 'puszka' = a bare box whose purpose is not known yet). Here only the ceiling spot is left.
   electrical: [
     // the two installation boxes from the photos hold sockets — movable items in LAYOUT ('gniazdo-pralka', 'gniazdo')
     // the low cable loop in the middle of the WC wall (photo 4) feeds the AquaClean behind the box-in — not drawn

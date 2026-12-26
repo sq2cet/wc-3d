@@ -147,7 +147,7 @@ export const washer = {
       box(lf, 3.2, 2.6, drumZ1 - drumZ0 - 2, 0, -DRUM + 1.2, (drumZ0 + drumZ1) / 2, m.drum, { r: 1 });
     }
     // door: on a vertical hinge at the left of the ring, opens towards +z and to the left (dir +1, s +1)
-    const dj = joint(g, HX, 0, ZF, { key: 'drzwi', dir: 1, s: 1, max: 175, def: 0, grip: 20 });
+    const dj = joint(g, HX, 0, ZF, { key: 'drzwi', dir: 1, s: 1, max: 175, def: 0 });
     const dc = -HX; // door centre, measured from the hinge
     const ring = latheZ([[GR - 0.5, 1.2], [GR + 0.5, 3.6], [DR - 2, 4.6], [DR - 0.4, 4.2], [DR, 2.8], [DR - 0.6, 0.4]], m.ring);
     ring.position.set(dc * CM, DY * CM, 0); dj.add(ring);

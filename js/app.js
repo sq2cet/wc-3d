@@ -777,7 +777,7 @@ panel.innerHTML = [
     <b>Szafki wiszące:</b> 2 × IKEA ENHET 60 × 32 × 75 cm, białe (40623025) — wymiary ze strony IKEA (głęb. 31,6 cm), jedne drzwiczki bez uchwytu, dwie półki (założenie); jedna nad drugą we wnęce nad pralko-suszarką (dolna od 105 cm, górna kończy się ~4 cm pod sufitem), obie otwierają się w prawo — stronę zawiasów zmienisz w panelu każdej.<br>
     <b>Uchwyt na papier:</b> IKEA BROGRUND, stal nierdzewna, 14 × 9 × 6 cm (00328540) — wymiary ze strony IKEA, kształt ze zdjęć produktu; z rolką Ø 12 cm i odwiniętym kawałkiem (rolkę zdejmiesz w panelu uchwytu); domyślnie na ścianie naprzeciw drzwi obok miski WC (właściciel).<br>
     <b>Haczyk:</b> IKEA BROGRUND jak w łazience, z małym ręcznikiem IKEA GULVIAL 30 × 50 (wisi ok. 40 cm), na ścianie z drzwiami obok umywalki; ręcznik i rozmiar wybierasz w panelu haczyka.<br>
-    <b>Wentylator:</b> EBERG ENSO 100 W HYGRO LED, biały, front z hartowanego szkła z wyświetlaczem temperatury i wilgotności — 160 × 140 × 38 mm, króciec Ø 97 mm w kanał szachtu (karta produktu); wysokość montażu — założenie.<br>
+    <b>Wentylator:</b> EBERG ENSO 100 W HYGRO LED, biały, front z hartowanego szkła z wyświetlaczem temperatury i wilgotności — 160 × 140 × 38 mm, króciec Ø 97 mm w kanał szachtu (karta produktu); domyślnie na boku szachtu, dół ~217 cm (układ właściciela).<br>
     <b>Oczko:</b> jedno, natynkowe Ø 82 mm, GX53, IP54 (jak w łazience); ściemniacz działa tylko z żarówkami ściemnialnymi. Bez okna nie ma światła dziennego — wnętrze oświetla tylko oczko (z odbiciami od białych płytek) i korytarz przy otwartych drzwiach.</div>
     <button class="chip" id="reset-all">Przywróć wszystkie ustawienia</button>`, false),
 ].join('');

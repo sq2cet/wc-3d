@@ -19,7 +19,7 @@ function mats() {
 }
 const shadows = g => g.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
 
-// Bathroom socket with a hinged flap (IP44), 8.5 × 8.5 cm frame
+// Splash-proof socket with a hinged flap (IP44), 8.5 × 8.5 cm frame
 export const socket = {
   id: 'gniazdo', name: 'Gniazdko z klapką (IP44)', wall: true, inMirror: true,
   dims: { w: 8.5, d: 2.2, h: 8.5 },
@@ -41,7 +41,7 @@ let STEEL = null;
 // Towel hung on the hook by the loop sewn into one corner (variant), modelled on IKEA's GULVIAL product photo: from the
 // corner one edge falls almost straight, the other spreads out sideways; the corner's own flap lies in front and ends
 // in a slanted hem, and the hem at the back drops to a point. A 50 × 100 cm hand towel hangs ~76 cm and ~23 cm wide,
-// a 30 × 50 cm guest towel (the small ones in the shower) ~40 cm and ~14 cm wide.
+// a 30 × 50 cm guest towel ~40 cm and ~14 cm wide.
 // 'gulvial' = IKEA GULVIAL hand towel 50 × 100, turquoise (606.245.33; colour sampled from IKEA's product photo).
 const TOWELS = { gulvial: 0x7d9e91, bordowy: 0x6a1d2a, zielony: 0x9ccc5c, bialy: 0xf1efe8, szary: 0x8c8e8e };
 // per size: hanging length, reach left and right of the loop, fold depth (cm / factor)
