@@ -80,6 +80,8 @@ export const LAYOUT = [
   { id: 'gniazdo', type: 'gniazdo', x: 197.9, y: 133.4, rot: -90, elev: 107 },
   // BROGRUND hook with a small GULVIAL towel, on the door wall beside the vanity
   { id: 'hak', type: 'brogrund-hak', x: 183.9, y: 141, rot: -180, elev: 94, recznik: 'gulvial', rozmiar: 'maly' },
+  // IKEA BROGRUND toilet-roll holder with a roll, on the far wall beside the WC (owner: on the wall)
+  { id: 'papier', type: 'brogrund-papier', x: 128, y: 4.5, rot: 0, elev: 62 },
   // EBERG ENSO 100 on the shaft, high up (the duct runs inside the shaft)
   { id: 'wentylator', type: 'eberg-enso-100', x: 44.9, y: 125.2, rot: 90, elev: 217 },
 ];

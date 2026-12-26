@@ -13,7 +13,7 @@ leaf opening into the corridor, the same wall and floor tiles as the bathroom, o
 movable): the bathroom's wall-hung WC on the tiled frame box (hinged seat and lid, working flush buttons), a 60 cm IKEA
 wash-basin cabinet with sliding drawers and the Talis E mixer (click the lever: running water), a mirror set flush
 into the tiles, an Electrolux washer-dryer whose door opens to show the drum, two IKEA ENHET wall cabinets stacked above it,
-sockets in the installation boxes, a towel hook with a small towel and an EBERG ENSO 100 fan with a glass front on the
+sockets in the installation boxes, a towel hook with a small towel, a toilet-roll holder with a roll and an EBERG ENSO 100 fan with a glass front on the
 shaft. The room has no window, so there is no daylight: only the ceiling spot (and the corridor through the open door)
 lights it.
 
@@ -122,6 +122,8 @@ assets/taras/           terrace decking tiles
 - Wall cabinets: 2 × IKEA ENHET 60 × 32 × 75 cm, white (40623025): sizes from the IKEA product page (31.6 cm deep), one
   handleless overlay door each; the two shelves are an assumption. Stacked above the washer-dryer, opening to the right
   (owner).
+- Toilet-roll holder: IKEA BROGRUND stainless steel, 14 × 9 × 6 cm (00328540): sizes from the IKEA product page, shape
+  from the product photos; with a Ø 12 cm roll whose loose end hangs down the front (the roll is a variant). On the far wall beside the WC (owner).
 - Sockets: generic IP44 sockets with a flap in the two installation boxes from the construction photos; towel hook:
   IKEA BROGRUND with a small IKEA GULVIAL towel, as in lazienka-3d.
 - Default layout: the owner's arrangement — washer-dryer in the alcove beside the shaft, the WC opposite it, the

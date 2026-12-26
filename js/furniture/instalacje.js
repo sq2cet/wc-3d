@@ -122,3 +122,84 @@ export const hook = {
     return g;
   },
 };
+
+// IKEA BROGRUND toilet-roll holder, stainless steel (00328540; 14 × 9 × 6 cm W × D × H, IKEA product page). From the
+// product photos: brushed stadium-shaped wall plate on a dark pad at one end, a flat upright strip running out from
+// the wall, and a round rod parallel to the wall with a domed end cap; the roll slides on from the free end.
+// With a roll (Ø 12 × 10 cm, cardboard core) whose loose end hangs ~14 cm down the front (paper over the top).
+const TP = { W: 14, D: 9, H: 6, rodY: 2.4, rodZ: 7.6, R: 5.8, core: 2.2, w: 9.8, tail: 14 };
+let PAPER = null;
+function paperMats() {
+  if (PAPER) return PAPER;
+  // embossed quilting on the sheet; end face: wound layers round the cardboard core
+  const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return keep(t); };
+  const sheet = tex(256, 256, (x, w, h) => {
+    x.fillStyle = '#f6f5f1'; x.fillRect(0, 0, w, h);
+    x.strokeStyle = 'rgba(170,170,162,0.2)'; x.lineWidth = 1.5;
+    for (let i = -h; i < w; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + h, h); x.stroke(); x.beginPath(); x.moveTo(i + h, 0); x.lineTo(i, h); x.stroke(); }
+  });
+  sheet.wrapS = sheet.wrapT = THREE.RepeatWrapping; sheet.repeat.set(2, 3);
+  const end = tex(256, 256, (x, w) => {
+    const c = w / 2; x.fillStyle = '#efeee9'; x.fillRect(0, 0, w, w);
+    for (let r = c * TP.core / TP.R; r < c; r += 2.2) { x.strokeStyle = `rgba(150,148,140,${0.12 + 0.1 * ((r * 7) % 3) / 3})`; x.lineWidth = 1; x.beginPath(); x.arc(c, c, r, 0, 7); x.stroke(); }
+    x.fillStyle = '#a7865a'; x.beginPath(); x.arc(c, c, c * TP.core / TP.R, 0, 7); x.fill(); // cardboard core
+  });
+  PAPER = {
+    side: keep(new THREE.MeshStandardMaterial({ map: sheet, color: 0xffffff, roughness: 0.95 })),
+    tail: keep(new THREE.MeshStandardMaterial({ map: sheet, color: 0xffffff, roughness: 0.95, side: THREE.DoubleSide })),
+    end: keep(new THREE.MeshStandardMaterial({ map: end, color: 0xe4e6e8, roughness: 0.95 })), // a touch cooler: bare white turned peach under the warm spots
+    core: keep(new THREE.MeshStandardMaterial({ color: 0x8e6e45, roughness: 0.9, side: THREE.BackSide })),
+  };
+  return PAPER;
+}
+export const tpHolder = {
+  id: 'brogrund-papier', name: 'Uchwyt na papier toaletowy IKEA BROGRUND, stal nierdzewna', wall: true,
+  dims: { w: TP.W, d: TP.D, h: TP.H },
+  variants: [{ key: 'rolka', label: 'Rolka papieru', def: 'tak', opts: [['tak', 'Z rolką (odwinięty kawałek)'], ['nie', 'Bez rolki']] }],
+  // the roll sticks out beyond the holder and its loose end hangs below it
+  collide: l => (l.rolka ?? 'tak') === 'tak'
+    ? [{ x: 0, z: 0, w: TP.W, d: TP.D, y0: 0, y1: TP.H },
+      { x: -0.7, z: -TP.D / 2 + TP.rodZ, w: TP.w, d: 2 * TP.R, y0: TP.rodY - TP.R, y1: TP.rodY + TP.R },
+      { x: -0.7, z: -TP.D / 2 + TP.rodZ + TP.R - 0.5, w: TP.w, d: 1, y0: TP.rodY - TP.tail, y1: TP.rodY }]
+    : [{ x: 0, z: 0, w: TP.W, d: TP.D, y0: 0, y1: TP.H }],
+  build({ rolka = 'tak' } = {}) {
+    STEEL ??= keep(new THREE.MeshStandardMaterial({ color: 0xc4c6c8, roughness: 0.32, metalness: 0.9 }));
+    const g = new THREE.Group(), m = mats(), z0 = -TP.D / 2, px = TP.W / 2 - 1.6; // plate / strip at the +x end
+    // wall plate: stadium 3.2 × 6 on a dark pad
+    const st = new THREE.Shape(), pw = 3.2, ph = TP.H; st.moveTo(-pw / 2, 0); st.lineTo(pw / 2, 0); st.lineTo(pw / 2, ph - pw / 2); st.absarc(0, ph - pw / 2, pw / 2, 0, Math.PI, false); st.lineTo(-pw / 2, 0);
+    for (const [t, mat, z, s] of [[0.2, m.dark, z0, 0.92], [0.35, STEEL, z0 + 0.2, 1]]) {
+      const geo = new THREE.ExtrudeGeometry(st, { depth: t, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 2, curveSegments: 16 });
+      geo.scale(s * CM, s * CM, CM); const o = new THREE.Mesh(geo, mat); o.position.set(px * CM, (ph * (1 - s) / 2) * CM, z * CM); g.add(o);
+    }
+    // upright strip out from the plate to the rod, rounded front end
+    box(g, 0.35, 3.2, TP.rodZ + 0.4, px, TP.rodY + 0.2, z0 + 0.5 + (TP.rodZ - 0.5) / 2, STEEL, { r: 0.15 });
+    const bend = new THREE.Mesh(new THREE.CylinderGeometry(1.6 * CM, 1.6 * CM, 0.35 * CM, 24), STEEL); bend.rotation.z = Math.PI / 2; bend.position.set(px * CM, (TP.rodY + 0.2) * CM, (z0 + TP.rodZ) * CM); g.add(bend);
+    // rod with the domed end cap, fixing screw head on the strip
+    const rl = px - (-TP.W / 2 + 0.6), rod = new THREE.Mesh(new THREE.CylinderGeometry(0.8 * CM, 0.8 * CM, rl * CM, 24), STEEL);
+    rod.rotation.z = Math.PI / 2; rod.position.set((px - rl / 2) * CM, TP.rodY * CM, (z0 + TP.rodZ) * CM); g.add(rod);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(1.05 * CM, 1.05 * CM, 0.6 * CM, 28), STEEL); cap.rotation.z = Math.PI / 2; cap.position.set((-TP.W / 2 + 0.3) * CM, TP.rodY * CM, (z0 + TP.rodZ) * CM); g.add(cap);
+    const scr = new THREE.Mesh(new THREE.CylinderGeometry(0.45 * CM, 0.45 * CM, 0.15 * CM, 20), m.dark); scr.rotation.z = Math.PI / 2; scr.position.set((px + 0.25) * CM, TP.rodY * CM, (z0 + TP.rodZ) * CM); g.add(scr);
+    g.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+    if (rolka !== 'tak') return g;
+    // roll on the rod: wound paper (side + end faces), cardboard core inside
+    const P = paperMats(), rx = px - 1.1 - TP.w / 2, roll = new THREE.Group(); roll.position.set(rx * CM, TP.rodY * CM, (z0 + TP.rodZ) * CM); g.add(roll);
+    const side = new THREE.Mesh(new THREE.CylinderGeometry(TP.R * CM, TP.R * CM, TP.w * CM, 48, 1, true), P.side); side.rotation.z = Math.PI / 2; roll.add(side);
+    const core = new THREE.Mesh(new THREE.CylinderGeometry(TP.core * CM, TP.core * CM, TP.w * CM, 32, 1, true), P.core); core.rotation.z = Math.PI / 2; roll.add(core);
+    for (const s of [-1, 1]) {
+      const e = new THREE.Mesh(new THREE.RingGeometry(TP.core * CM, TP.R * CM, 48, 1), P.end);
+      e.rotation.y = s * Math.PI / 2; e.position.x = s * TP.w / 2 * CM; roll.add(e);
+    }
+    // loose end: leaves the roll at its front and hangs down, slightly wavy, torn along the perforation
+    const nu = 8, nv = 16, pos = [], uv = [], idx = [];
+    for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+      const u = i / nu, v = j / nv, x = (u - 0.5) * TP.w, y = -v * TP.tail + (j === nv ? 0.25 * Math.sin(u * 23) : 0);
+      const z = TP.R + 0.05 + 0.35 * Math.sin(v * Math.PI) * (0.6 + 0.4 * Math.sin(u * 3.1)) + 0.4 * v * v;
+      pos.push(x * CM, y * CM, z * CM); uv.push(u * TP.w / 10, v * TP.tail / 10);
+    }
+    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+    const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); tg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); tg.setIndex(idx); tg.computeVertexNormals();
+    const tail = new THREE.Mesh(tg, P.tail); tail.castShadow = tail.receiveShadow = true; roll.add(tail);
+    side.castShadow = side.receiveShadow = true;
+    return g;
+  },
+};
