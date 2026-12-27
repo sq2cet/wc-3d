@@ -1,9 +1,11 @@
-// IKEA ÄNGSJÖN / BACKSJÖN wash-basin and cabinet with 2 drawers, oak effect, 60 × 48 × 69 cm (s29629444).
+// IKEA ÄNGSJÖN / BACKSJÖN wash-basin and cabinet with 2 drawers, 60 × 48 × 69 cm, high-gloss white (owner; default) or
+// oak effect (s29629444).
 // Wall-hung: ÄNGSJÖN cabinet 60 × 48 × 63 with inset drawer fronts (milled finger grip along the top edge) on
 // full-extension runners; BACKSJÖN basin 60 × 48, 6 cm thick, bowl sloping to the drain at the back, tap hole behind it.
 // The upper drawer has a U-shaped cut-out at the back for the trap (IKEA cut-away photo). Assembly instructions
 // AA-2381347 (cabinet) and AA-2356738 (basin): suspension rail 130 mm below the top, pipe hole Ø 35 mm 245 mm below
-// the top. Oak texture from IKEA's close-up product photo (flattened lighting, assets/meble/angsjon-dab.jpg).
+// the top. High-gloss white: the same cabinet in IKEA's white finish (integrated handles = the same milled grip; ikea.com
+// product pages). Oak texture from IKEA's close-up product photo (flattened lighting, assets/meble/angsjon-dab.jpg).
 import * as THREE from 'three';
 import { CM, box, joint } from './common.js';
 import { keep } from '../textures.js';
@@ -20,6 +22,8 @@ function mats() {
   M = {
     oak: new THREE.MeshStandardMaterial({ map: keep(t), roughness: 0.62, envMapIntensity: 0.5 }),
     shade: new THREE.MeshStandardMaterial({ map: t, color: 0xb9a48a, roughness: 0.7, envMapIntensity: 0.4 }), // grip groove / inside
+    gloss: new THREE.MeshPhysicalMaterial({ color: 0xf4f4f1, roughness: 0.16, clearcoat: 0.7, clearcoatRoughness: 0.08, envMapIntensity: 0.6 }), // high-gloss white
+    glossShade: new THREE.MeshStandardMaterial({ color: 0xdcdcd8, roughness: 0.45, envMapIntensity: 0.4 }), // its grip groove / inside
     basin: new THREE.MeshPhysicalMaterial({ color: 0xf7f7f5, roughness: 0.16, clearcoat: 0.6, clearcoatRoughness: 0.1 }),
     rail: new THREE.MeshStandardMaterial({ color: 0xc8cacb, roughness: 0.35, metalness: 0.8 }),
     chrome: new THREE.MeshStandardMaterial({ color: 0xe6e8ea, roughness: 0.08, metalness: 1 }),
@@ -205,7 +209,8 @@ function drawer(g, m, key, y0, fh, by0, bh, cut) {
 
 export const vanity = {
   id: 'angsjon-backsjon-60',
-  name: 'IKEA ÄNGSJÖN / BACKSJÖN 60 × 48 × 69, imit. dębu',
+  name: 'IKEA ÄNGSJÖN / BACKSJÖN 60 × 48 × 69',
+  variants: [{ key: 'kolor', label: 'Kolor', def: 'bialy', opts: [['bialy', 'Biały połysk'], ['dab', 'Imitacja dębu']] }],
   wall: true,
   dims: { w: W, d: D, h: H },
   pressLabel: 'Woda (albo kliknij dźwignię baterii)',
@@ -214,8 +219,10 @@ export const vanity = {
     { key: 'szuflada-gorna', label: 'Górna szuflada', on: 'Wysuń', off: 'Zasuń' },
     { key: 'szuflada-dolna', label: 'Dolna szuflada', on: 'Wysuń', off: 'Zasuń' },
   ],
-  build() {
-    const m = mats(), g = new THREE.Group();
+  build({ kolor = 'bialy' } = {}) {
+    const m0 = mats(), g = new THREE.Group();
+    // the finish: carcass and fronts (oak) and the groove / inside (shade) materials
+    const m = kolor === 'dab' ? m0 : { ...m0, oak: m0.gloss, shade: m0.glossShade };
     // carcass: sides, bottom, back, suspension rail under the basin
     for (const s of [-1, 1]) box(g, P, CH, D, s * (W / 2 - P / 2), CH / 2, 0, m.oak, { r: 0.1 });
     box(g, W - 2 * P, P, D, 0, P / 2, 0, m.oak);

@@ -116,7 +116,7 @@ assets/taras/           terrace decking tiles
   flush mirror: as in lazienka-3d (see its README).
   The WC box-in is 65 cm wide here: 5 cm narrower on the vanity side (owner); the bowl and plate stay on the frame's
   axis, 2.5 cm off the box-in's centre.
-- Wash-basin cabinet: IKEA ÄNGSJÖN / BACKSJÖN 60 × 48 × 69 cm, oak effect (s29629444): sizes from the IKEA product
+- Wash-basin cabinet: IKEA ÄNGSJÖN / BACKSJÖN 60 × 48 × 69 cm, high-gloss white (oak effect s29629444 as a variant): sizes from the IKEA product
   page; built like the 80 cm model (assembly instructions AA-2381347 / AA-2356738) with a bowl 20 cm narrower. Top of
   the basin at 99 cm (owner's layout).
 - Washer-dryer: Electrolux 900 EW9WN161BCE (10 / 6 kg, heat pump): 59.7 × 87 × 63.6 cm, 66 cm deep with protruding
