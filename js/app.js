@@ -21,7 +21,7 @@ const $ = id => document.getElementById(id);
 
 // ---------- state ----------
 const WALL_COLORS = [
-  ['Biel ciepła', '#f1eee8'], ['Szary jasny', '#e3e2df'], ['Greige', '#dcd5ca'], ['Kaszmir', '#e1d4c2'],
+  ['Biel', '#ffffff'], ['Biel ciepła', '#f1eee8'], ['Szary jasny', '#e3e2df'], ['Greige', '#dcd5ca'], ['Kaszmir', '#e1d4c2'],
   ['Szałwia', '#d3d9c5'], ['Oliwka jasna', '#d6d8be'], ['Butelkowa zieleń jasna', '#c2d9ce'], ['Granat jasny', '#c6d4e9'],
   ['Szaroniebieski jasny', '#c8d8e6'], ['Terakota jasna', '#ecd0c3'], ['Ochra jasna', '#e6d3b5'], ['Grafit jasny', '#d0d3d6'],
   ['Czekolada jasna', '#e2cec3'], ['Bordo jasne', '#e9cdcd'],
